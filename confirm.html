@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mission Confirmation — ReachOut</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="confirm.css"/>
+</head>
+<body>
+
+  <!-- Background Layer -->
+  <div class="page-bg"></div>
+  <div class="page-overlay"></div>
+
+  <!-- Loading State -->
+  <div class="page-state" id="state-loading">
+    <div class="spinner"></div>
+    <p>Loading your assignment…</p>
+  </div>
+
+  <!-- Error State -->
+  <div class="page-state hidden" id="state-error">
+    <div class="state-icon error-icon">
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+    </div>
+    <h2>Link invalid or expired.</h2>
+    <p>Please ask your coordinator to resend the dispatch email.</p>
+    <a href="index.html" class="btn btn-outline">Back to ReachOut</a>
+  </div>
+
+  <!-- Already Responded State -->
+  <div class="page-state hidden" id="state-done">
+    <div class="state-icon" id="done-icon-svg">
+      <!-- Injected via JS -->
+    </div>
+    <h2 id="done-title">Response already recorded.</h2>
+    <p id="done-sub">You've already responded to this assignment.</p>
+    <a href="index.html" class="btn btn-outline">Back to ReachOut</a>
+  </div>
+
+  <!-- Main Confirm Card -->
+  <div class="confirm-wrap hidden" id="confirm-wrap">
+    
+    <div class="confirm-card">
+      
+      <!-- Brand Header -->
+      <div class="card-header">
+        <div class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </div>
+          <div class="brand-name">ReachOut</div>
+        </div>
+      </div>
+
+      <div class="card-body">
+        
+        <!-- Welcome Section -->
+        <div class="greeting-section">
+          <p class="greeting-sub">Hello, <span id="vol-name">Volunteer</span></p>
+          <h1 class="hero-title">You've been <br/><span>matched.</span></h1>
+          <p class="hero-desc">Your local coordinator has identified you as the ideal fit for this urgent need. Please confirm your availability below.</p>
+        </div>
+
+        <!-- Mission Details Container -->
+        <div class="mission-container">
+          
+          <div class="mission-header">
+            <h3 class="mission-label">Your Mission</h3>
+            <div class="mission-urgency" id="urgency-display">
+              <span class="urg-dot" id="urgency-dot"></span>
+              <span id="urgency-text">Loading…</span>
+            </div>
+          </div>
+
+          <div class="mission-grid">
+            <div class="mission-item">
+              <span class="mission-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div class="mission-text">
+                <span class="item-label">Location</span>
+                <span class="item-value" id="need-location">—</span>
+              </div>
+            </div>
+
+            <div class="mission-item">
+              <span class="mission-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><path d="M9 22v-4h6v4"></path><path d="M8 6h.01"></path><path d="M16 6h.01"></path><path d="M12 6h.01"></path><path d="M12 10h.01"></path><path d="M12 14h.01"></path><path d="M16 10h.01"></path><path d="M16 14h.01"></path><path d="M8 10h.01"></path><path d="M8 14h.01"></path></svg>
+              </span>
+              <div class="mission-text">
+                <span class="item-label">Organization</span>
+                <span class="item-value" id="org-name">—</span>
+              </div>
+            </div>
+
+            <div class="mission-item">
+              <span class="mission-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </span>
+              <div class="mission-text">
+                <span class="item-label">Impact</span>
+                <span class="item-value" id="people-affected">—</span>
+              </div>
+            </div>
+            
+            <div class="mission-item full-width">
+              <span class="mission-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="14 2 18 6 7 17 3 17 3 13 14 2"></polygon><line x1="3" y1="22" x2="21" y2="22"></line></svg>
+              </span>
+              <div class="mission-text">
+                <span class="item-label">Skills Required</span>
+                <div class="chips-row" id="skills-chips"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="description-box">
+            <span class="item-label">Situation Detail</span>
+            <p id="need-description">Loading…</p>
+          </div>
+
+        </div>
+
+        <!-- Action Section -->
+        <div class="action-section">
+          <h2 class="action-title">Can you make it?</h2>
+          <div class="action-buttons">
+            <button class="btn btn-confirm" id="btn-confirm">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              I'll be there
+            </button>
+            <button class="btn btn-decline" id="btn-decline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              Can't make it
+            </button>
+          </div>
+          <p class="action-note">Your response is sent securely to the coordinator.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Success Screen -->
+  <div class="response-screen hidden" id="screen-confirmed">
+    <div class="response-card">
+      <div class="response-icon success">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h2>You're confirmed.</h2>
+      <p>The coordinator has been notified. They'll reach out to you with next steps.</p>
+      <div class="response-detail" id="confirmed-location"></div>
+      <a href="index.html" class="btn btn-outline">Return Home</a>
+    </div>
+  </div>
+
+  <!-- Declined Screen -->
+  <div class="response-screen hidden" id="screen-declined">
+    <div class="response-card">
+      <div class="response-icon neutral">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </div>
+      <h2>Noted. No worries.</h2>
+      <p>The coordinator will match another volunteer. Thank you for letting us know.</p>
+      <a href="index.html" class="btn btn-outline">Return Home</a>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="confirm.js" defer></script>
+
+</body>
+</html>

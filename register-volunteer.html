@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReachOut — Volunteer Registration</title>
+
+  <!-- Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Your CSS -->
+  <link rel="stylesheet" href="register-volunteer.css" />
+</head>
+
+<body>
+
+  <div class="page-wrap">
+
+    <!-- ── LEFT PANEL ──────────────────────────────────── -->
+    <aside class="left-panel">
+      <div class="brand">
+        <div class="logo-container">
+          <img class="brand-logo" src="reachout-logo.png" alt="ReachOut Logo" />
+        </div>
+        <div class="brand-name">ReachOut</div>
+      </div>
+
+      <div class="left-hero">
+        <h1>Your skills can <span>change lives</span> nearby.</h1>
+        <p>Every volunteer on this platform is matched directly to a community in need. No wasted effort — just the
+          right person, at the right place, at the right time.</p>
+      </div>
+
+      <div class="stat-row">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-vol">—</div>
+          <div class="stat-label">Volunteers<br>registered</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-needs">—</div>
+          <div class="stat-label">Active community<br>needs open</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-match">—</div>
+          <div class="stat-label">Successful<br>matches made</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── RIGHT PANEL ─────────────────────────────────── -->
+    <main class="right-panel">
+      <div class="form-header">
+        <h2>Volunteer Registration</h2>
+        <p>Takes about 3 minutes. Your profile will be live immediately.</p>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="steps">
+        <div class="step active" id="step-1-ind">
+          <div class="step-bubble">1</div>
+          <div class="step-label">Personal Info</div>
+        </div>
+        <div class="step-line" id="line-1"></div>
+        <div class="step" id="step-2-ind">
+          <div class="step-bubble">2</div>
+          <div class="step-label">Skills</div>
+        </div>
+        <div class="step-line" id="line-2"></div>
+        <div class="step" id="step-3-ind">
+          <div class="step-bubble">3</div>
+          <div class="step-label">Location</div>
+        </div>
+      </div>
+
+      <!-- ── STEP 1: Personal Info ───────────────────── -->
+      <div class="form-section active" id="section-1">
+        <div class="section-title">Tell us about yourself</div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>First Name</label>
+            <input type="text" id="firstName" placeholder="Rahul" />
+          </div>
+          <div class="field">
+            <label>Last Name</label>
+            <input type="text" id="lastName" placeholder="Sharma" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label>Email Address</label>
+            <input type="email" id="email" placeholder="rahul@email.com" />
+          </div>
+          <div class="field">
+            <label>Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 98765 43210" />
+          </div>
+        </div>
+
+        <div class="field-row single">
+          <div class="field">
+            <label>A little about you</label>
+            <textarea id="bio"
+              placeholder="Brief background — job, experience, why you want to volunteer..."></textarea>
+          </div>
+        </div>
+
+        <div class="toggle-wrap">
+          <label class="toggle">
+            <input type="checkbox" id="available" checked aria-label="Available right now" />
+            <span class="toggle-slider"></span>
+          </label>
+          <div>
+            <div class="toggle-text">Available right now</div>
+            <div class="toggle-sub">You can update this anytime from your profile</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="step1-next">Continue →</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 2: Skills ──────────────────────────── -->
+      <div class="form-section" id="section-2">
+        <div class="section-title">What can you do?</div>
+        <p class="skills-hint">Select all that apply. These are matched to community needs.</p>
+
+        <div class="chips-wrap" id="skills-container"></div>
+
+        <div class="field-row single">
+          <div class="field">
+            <label for="hoursPerWeek">Hours available per week</label>
+            <select id="hoursPerWeek">
+              <option value="">Select range</option>
+              <option value="1-5">1 – 5 hours</option>
+              <option value="5-10">5 – 10 hours</option>
+              <option value="10-20">10 – 20 hours</option>
+              <option value="20+">20+ hours (full-time)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row single">
+          <div class="field">
+            <label for="experience">Past volunteer experience</label>
+            <select id="experience">
+              <option value="none">No prior experience — eager to start</option>
+              <option value="occasional">Occasional volunteering (events, drives)</option>
+              <option value="regular">Regular volunteer (1+ year)</option>
+              <option value="professional">Professional / NGO worker</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="step2-back">← Back</button>
+          <button class="btn btn-primary" id="step2-next">Continue →</button>
+        </div>
+      </div>
+
+      <!-- ── STEP 3: Location ────────────────────────── -->
+      <div class="form-section" id="section-3">
+        <div class="section-title">Where are you based?</div>
+
+        <div class="map-container">
+          <div id="volunteer-map"></div>
+          <div class="map-hint">
+            <span>📍</span> Click anywhere on the map to set your location
+          </div>
+        </div>
+
+        <div class="coords-display">
+          <div class="coord-box">
+            <div class="coord-label">Latitude</div>
+            <div class="coord-val" id="lat-display">Not set</div>
+          </div>
+          <div class="coord-box">
+            <div class="coord-label">Longitude</div>
+            <div class="coord-val" id="lng-display">Not set</div>
+          </div>
+        </div>
+
+        <div class="field-row single">
+          <div class="field">
+            <label>Area / Locality (for display)</label>
+            <input type="text" id="locationLabel" placeholder="e.g. Dharavi, Mumbai" />
+            <div class="hint">This is the human-readable label shown on the dashboard</div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" id="step3-back">← Back</button>
+          <button class="btn btn-submit" id="submitBtn">Register as Volunteer 🌱</button>
+        </div>
+      </div>
+
+      <!-- ── SUCCESS ─────────────────────────────────── -->
+      <div class="success-screen" id="success-screen">
+        <div class="success-icon">✓</div>
+        <h2>You're in the network.</h2>
+        <p>Your profile is live. When a community need matches your skills and location, you'll be notified immediately.
+        </p>
+        <div class="success-id">Volunteer ID: <span id="volunteer-id">—</span></div>
+        <button class="btn btn-primary" id="home-btn">Back to Home</button>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <!-- App Logic -->
+  <script src="register-volunteer.js" defer></script>
+
+</body>
+
+</html>

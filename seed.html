@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Database Seeder — ReachOut</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Nunito', sans-serif; background: #F6F1E7; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; gap: 20px; text-align: center; }
+    h1 { font-family: 'Playfair Display', serif; color: #1E3A1F; font-size: 32px; }
+    p { color: #4A5E4B; max-width: 400px; line-height: 1.6; }
+    button { background: #C4622D; color: white; border: none; padding: 16px 32px; border-radius: 40px; font-weight: 700; font-size: 16px; cursor: pointer; transition: 0.2s; box-shadow: 0 4px 12px rgba(196,98,45,0.3); }
+    button:hover { background: #E07A47; transform: translateY(-2px); }
+    button:disabled { background: #A0A0A0; cursor: not-allowed; transform: none; box-shadow: none; }
+    #log { font-family: monospace; background: #EDE5D0; padding: 16px; border-radius: 8px; width: 80%; max-width: 600px; height: 200px; overflow-y: auto; text-align: left; }
+  </style>
+</head>
+<body>
+
+  <h1>ReachOut Database Seeder</h1>
+  <p>Click below to inject 10 realistic disasters and 20 diverse volunteers (including unicorns, offline users, and out-of-bounds cases) into your live Firestore database.</p>
+  
+  <button id="seedBtn">Start Seeding Database</button>
+
+  <div id="log">Awaiting command...</div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  
+  <script>
+    const needs = [
+      // 1. Standard Issue
+      { orgName: "Coastal Aid", reporterName: "Anita P.", reporterPhone: "900010001", reporterEmail: "anita@coastal.org", urgency: "high", description: "Coastal flooding has left community members stranded. Need help with rapid evacuation.", peopleAffected: "250", volunteersNeeded: "10", skillsRequired: ["Driving", "First Aid"], lat: 19.0760, lng: 72.8777, location: "Mumbai, MH", status: "open", headline: "" },
+      // 2. Medium Event
+      { orgName: "SafeRoads", reporterName: "Rohan D.", reporterPhone: "900010002", reporterEmail: "rohan@saferoads.org", urgency: "medium", description: "Massive pile-up on the highway. We need trained medical volunteers to assist EMS.", peopleAffected: "15", volunteersNeeded: "5", skillsRequired: ["Medical Support"], lat: 12.9716, lng: 77.5946, location: "Bangalore, KA", status: "open", headline: "" },
+      // 3. Low Urgency
+      { orgName: "BreatheEasy", reporterName: "Neha S.", reporterPhone: "900010003", reporterEmail: "neha@breathe.org", urgency: "low", description: "Setting up a smog relief camp to distribute N95 masks.", peopleAffected: "1000", volunteersNeeded: "20", skillsRequired: ["Logistics"], lat: 28.7041, lng: 77.1025, location: "New Delhi, DL", status: "open", headline: "" },
+      // 4. Remote Crisis
+      { orgName: "Himalayan Rescue", reporterName: "Tenzing", reporterPhone: "900010004", reporterEmail: "info@hres.org", urgency: "high", description: "Severe landslide blocked the valley. Need construction experts to clear roads.", peopleAffected: "80", volunteersNeeded: "8", skillsRequired: ["Search & Rescue", "Construction"], lat: 30.3165, lng: 78.0322, location: "Dehradun, UK", status: "open", headline: "" },
+      // 5. The Unicorn (very rare skill set)
+      { orgName: "CyberRelief", reporterName: "Gaurav H.", reporterPhone: "900010005", reporterEmail: "gaurav@cr.com", urgency: "high", description: "A major fire destroyed emergency response servers. We desperately need IT experts and software devs to route the offline network.", peopleAffected: "0", volunteersNeeded: "2", skillsRequired: ["IT & Software"], lat: 28.4595, lng: 77.0266, location: "Gurugram, HR", status: "open", headline: "" },
+      // 6. Mass-Scale Disaster
+      { orgName: "TN Relief Force", reporterName: "Vijay K.", reporterPhone: "900010006", reporterEmail: "vijay@tnrf.gov", urgency: "high", description: "Category 5 Cyclone landfall. We are overwhelmed and need everyone we can get to distribute food and water.", peopleAffected: "5000", volunteersNeeded: "80", skillsRequired: ["Logistics", "Search & Rescue", "First Aid"], lat: 13.0827, lng: 80.2707, location: "Chennai, TN", status: "open", headline: "" },
+      // 7. Library Fire (Zero Match expected)
+      { orgName: "Rural Edu", reporterName: "Amit", reporterPhone: "900010007", reporterEmail: "amit@rural.org", urgency: "medium", description: "Local library caught fire. Hard to find volunteers here. Need logistics help to salvage books.", peopleAffected: "0", volunteersNeeded: "4", skillsRequired: ["Logistics"], lat: 26.2006, lng: 92.9376, location: "Nagaon, Assam", status: "open", headline: "" },
+      // 8. Animal Emergency
+      { orgName: "Paws Rescue", reporterName: "Meera", reporterPhone: "900010008", reporterEmail: "meera@paws.org", urgency: "high", description: "Shelter flooded due to pipe burst. Animals are distressed. Need animal handlers.", peopleAffected: "0", volunteersNeeded: "5", skillsRequired: ["Animal Care", "First Aid"], lat: 18.5204, lng: 73.8567, location: "Pune, MH", status: "open", headline: "" },
+      // 9. Rural Health Camp
+      { orgName: "Health Plus", reporterName: "Dr. Singh", reporterPhone: "900010009", reporterEmail: "singh@health.org", urgency: "low", description: "Free rural health checkups. Need translators for local dialects and medical assistance.", peopleAffected: "400", volunteersNeeded: "12", skillsRequired: ["Medical Support", "Language Translation"], lat: 26.9124, lng: 75.7873, location: "Jaipur, RJ", status: "open", headline: "" },
+      // 10. Hyper-Local Match (Exact coordinates of a volunteer)
+      { orgName: "Bandra Relief", reporterName: "Faizan", reporterPhone: "900010010", reporterEmail: "bandra@cr.org", urgency: "medium", description: "Building collapse in Bandra West. Need someone physically close right now.", peopleAffected: "20", volunteersNeeded: "2", skillsRequired: ["Search & Rescue"], lat: 19.0596, lng: 72.8295, location: "Bandra West, Mumbai", status: "open", headline: "" }
+    ];
+
+    const volunteers = [
+      // Mumbai Cluster
+      { firstName: "Rahul", lastName: "Sharma", email: "rahul@dummy.com", phone: "800010001", bio: "Driver with 4x4", skills: ["Driving"], lat: 19.1136, lng: 72.8697, location: "Andheri East, Mumbai", available: true },
+      { firstName: "Priya", lastName: "Patel", email: "priya@dummy.com", phone: "800010002", bio: "Nurse", skills: ["Medical Support", "First Aid"], lat: 18.9220, lng: 72.8347, location: "Colaba, Mumbai", available: true },
+      { firstName: "Amit", lastName: "Desai", email: "amit@dummy.com", phone: "800010003", bio: "Former firefighter", skills: ["Search & Rescue"], lat: 19.2183, lng: 72.8133, location: "Borivali, Mumbai", available: true },
+      { firstName: "Sneha", lastName: "Rao", email: "sneha@dummy.com", phone: "800010004", bio: "Event manager", skills: ["Logistics"], lat: 19.0760, lng: 72.8777, location: "Sion, Mumbai", available: true },
+      { firstName: "Arif", lastName: "Khan", email: "arif@dummy.com", phone: "800010005", bio: "I live right next to the Bandra station.", skills: ["Search & Rescue", "First Aid"], lat: 19.0596, lng: 72.8295, location: "Bandra West, Mumbai", available: true }, // The Hyper-Local match
+      { firstName: "Pooja", lastName: "Mehta", email: "pooja@dummy.com", phone: "800010006", bio: "I am out of town for a month.", skills: ["Driving"], lat: 19.0144, lng: 72.8479, location: "Dadar, Mumbai", available: false }, // The Offline user
+
+      // Bangalore Cluster
+      { firstName: "Karthik", lastName: "M", email: "karthik@dummy.com", phone: "800010007", bio: "Paramedic", skills: ["Medical Support"], lat: 12.9716, lng: 77.5946, location: "Majestic, Bangalore", available: true },
+      { firstName: "Divya", lastName: "G", email: "divya@dummy.com", phone: "800010008", bio: "Dog rescuer", skills: ["Animal Care"], lat: 12.9250, lng: 77.5938, location: "Jayanagar, Bangalore", available: true },
+      { firstName: "Suresh", lastName: "Nair", email: "suresh@dummy.com", phone: "800010009", bio: "Construction worker", skills: ["Construction"], lat: 12.9784, lng: 77.6408, location: "Indiranagar, Bangalore", available: true },
+      { firstName: "Ananya", lastName: "Reddy", email: "ananya@dummy.com", phone: "800010010", bio: "Supply chain expert", skills: ["Logistics"], lat: 13.0285, lng: 77.5410, location: "Yeswanthpur, Bangalore", available: true },
+
+      // Delhi/HR Cluster
+      { firstName: "Vikram", lastName: "Singh", email: "vikram@dummy.com", phone: "800010011", bio: "Truck driver", skills: ["Driving", "Logistics"], lat: 28.6139, lng: 77.2090, location: "Central Delhi", available: true },
+      { firstName: "Neha", lastName: "Kapoor", email: "neha@dummy.com", phone: "800010012", bio: "Cloud Engineer", skills: ["IT & Software"], lat: 28.4595, lng: 77.0266, location: "Gurugram", available: true }, // The Unicorn match
+      { firstName: "Rajat", lastName: "Verma", email: "rajat@dummy.com", phone: "800010013", bio: "Army reserve", skills: ["Search & Rescue"], lat: 28.5355, lng: 77.2588, location: "Okhla, Delhi", available: true },
+
+      // Dehradun Cluster
+      { firstName: "Sunil", lastName: "Bisht", email: "sunil@dummy.com", phone: "800010014", bio: "Mountaineer", skills: ["Search & Rescue", "First Aid"], lat: 30.3165, lng: 78.0322, location: "Rajpur Rd", available: true },
+      { firstName: "Aarti", lastName: "Negi", email: "aarti@dummy.com", phone: "800010015", bio: "Civil engineer", skills: ["Construction"], lat: 30.2845, lng: 77.9942, location: "Clement Town", available: true },
+
+      // Chennai Cluster
+      { firstName: "Balaji", lastName: "R", email: "balaji@dummy.com", phone: "800010016", bio: "Fisherman with a boat", skills: ["Search & Rescue", "Driving"], lat: 13.0827, lng: 80.2707, location: "Marina Beach", available: true },
+      { firstName: "Meenakshi", lastName: "S", email: "meena@dummy.com", phone: "800010017", bio: "Warehouse manager", skills: ["Logistics"], lat: 12.9675, lng: 80.2599, location: "Velachery", available: true },
+      { firstName: "Deepak", lastName: "C", email: "deepak@dummy.com", phone: "800010018", bio: "Medical intern", skills: ["Medical Support"], lat: 13.0012, lng: 80.2565, location: "Adyar", available: true },
+
+      // Outlier (Far away)
+      { firstName: "George", lastName: "Thomas", email: "george@dummy.com", phone: "800010019", bio: "General helper", skills: ["Logistics", "First Aid"], lat: 9.9312, lng: 76.2673, location: "Kochi, Kerala", available: true },
+
+      // Language Expert
+      { firstName: "Nisha", lastName: "Sharma", email: "nisha@dummy.com", phone: "800010020", bio: "Linguist, fluet in 6 dialects.", skills: ["Language Translation"], lat: 26.9124, lng: 75.7873, location: "Jaipur", available: true }
+    ];
+
+    function logPath(msg) {
+      const p = document.createElement("div");
+      p.textContent = msg;
+      const log = document.getElementById("log");
+      log.appendChild(p);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    document.getElementById("seedBtn").addEventListener("click", async () => {
+      const btn = document.getElementById("seedBtn");
+      btn.disabled = true;
+      logPath("Seeding Initialized...");
+
+      try {
+        logPath("Adding 10 Needs...");
+        for (const need of needs) {
+          await window.submitNeedToFirebase(need);
+          logPath(` + Added Need: ${need.orgName}`);
+        }
+
+        logPath("Adding 20 Volunteers...");
+        for (const vol of volunteers) {
+          await window.submitToFirebase(vol);
+          logPath(` + Added Volunteer: ${vol.firstName} ${vol.lastName}`);
+        }
+
+        logPath("✅ SEEDING COMPLETE! You can close this page and open dashboard.html.");
+        btn.textContent = "Seeding Complete!";
+      } catch (err) {
+        logPath(`❌ ERROR: ${err.message}`);
+        console.error(err);
+        btn.disabled = false;
+      }
+    });
+
+  </script>
+</body>
+</html>

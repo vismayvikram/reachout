@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ReachOut — The right volunteer. The right place. Right now.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="index.css"/>
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       STATIC TOP NAV
+  ═════════════════════════════════════════ -->
+  <header class="top-nav reveal">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span class="nav-name">ReachOut</span>
+      </div>
+      <div class="nav-links top-nav-links">
+        <a href="submit-need.html" class="nav-link">Report a Need</a>
+        <a href="register-volunteer.html" class="nav-link">Join as Volunteer</a>
+        <a href="dashboard.html" class="nav-link nav-link-dashboard">Dashboard →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════
+       STICKY NAV (hidden until hero scrolls out)
+  ═════════════════════════════════════════ -->
+  <nav class="sticky-nav" id="sticky-nav">
+    <div class="nav-inner">
+      <div class="nav-brand">
+        <span class="nav-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span class="nav-name">ReachOut</span>
+      </div>
+      <div class="nav-links">
+        <a href="submit-need.html"          class="nav-link">Report a Need</a>
+        <a href="register-volunteer.html"   class="nav-link">Join as Volunteer</a>
+        <a href="dashboard.html"            class="nav-link nav-link-dashboard">Dashboard →</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════
+       SECTION 1 — HERO
+  ═════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+
+    <!-- background texture layer -->
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow">Community Volunteer Platform</p>
+
+      <h1 class="hero-title">
+        <span class="line line-1">The right volunteer.</span>
+        <span class="line line-2">The right place.</span>
+        <span class="line line-3">Right <em>now.</em></span>
+      </h1>
+
+      <p class="hero-sub">
+        Connecting communities in need with skilled volunteers — instantly.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="submit-need.html"        class="btn btn-terra">Report a Need</a>
+        <a href="register-volunteer.html" class="btn btn-outline">Join as Volunteer</a>
+      </div>
+    </div>
+
+    <!-- scroll indicator -->
+    <div class="scroll-indicator" id="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow"></div>
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 2 — LIVE STATS
+  ═════════════════════════════════════════ -->
+  <section class="stats-section" id="stats-section">
+    <div class="section-inner reveal">
+
+      <p class="section-eyebrow">Live from the platform</p>
+      <h2 class="section-title">People already making a difference.</h2>
+
+      <div class="stats-row">
+
+        <div class="stat-block" data-target-id="count-vol">
+          <div class="stat-number">
+            <span id="count-vol">0</span>
+          </div>
+          <div class="stat-label">Volunteers Ready</div>
+          <div class="stat-sub">Skilled, available, nearby</div>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-block" data-target-id="count-needs">
+          <div class="stat-number">
+            <span id="count-needs">0</span>
+          </div>
+          <div class="stat-label">Needs Reported</div>
+          <div class="stat-sub">Active community requests</div>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div class="stat-block" data-target-id="count-matches">
+          <div class="stat-number">
+            <span id="count-matches">0</span>
+          </div>
+          <div class="stat-label">Matches Made</div>
+          <div class="stat-sub">Volunteers deployed to needs</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 3 — HOW IT WORKS
+  ═════════════════════════════════════════ -->
+  <section class="how-section" id="how-section">
+    <div class="section-inner reveal">
+
+      <p class="section-eyebrow">The process</p>
+      <h2 class="section-title">From report to deployment in minutes.</h2>
+
+      <div class="steps-row">
+
+        <div class="step-card reveal" data-direction="left">
+          <div class="step-num">01</div>
+          <div class="step-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M9 14h6"/><path d="M9 18h6"/><path d="M9 10h6"/></svg></div>
+          <h3 class="step-heading">NGO Files a Report</h3>
+          <p class="step-desc">
+            A field worker submits what's happening — location, urgency,
+            people affected, and the skills needed. No forms lost on paper.
+          </p>
+          <div class="step-tag">submit-need.html</div>
+        </div>
+
+        <div class="step-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+        </div>
+
+        <div class="step-card featured reveal" data-direction="center" data-delay="100">
+          <div class="step-num">02</div>
+          <div class="step-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3 class="step-heading">Algorithm Finds the Best Match</h3>
+          <p class="step-desc">
+            Our scoring engine ranks volunteers by skill match, proximity,
+            and availability. The right people surface immediately.
+          </p>
+          <div class="step-tag">dashboard — live matching</div>
+        </div>
+
+        <div class="step-connector">
+          <div class="connector-line"></div>
+          <div class="connector-arrow">→</div>
+        </div>
+
+        <div class="step-card reveal" data-direction="right" data-delay="200">
+          <div class="step-num">03</div>
+          <div class="step-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg></div>
+          <h3 class="step-heading">Volunteer is Deployed</h3>
+          <p class="step-desc">
+            Matched volunteers see the need, confirm, and head to the
+            location. The community gets help fast.
+          </p>
+          <div class="step-tag">register-volunteer.html</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       SECTION 4 — CTA
+  ═════════════════════════════════════════ -->
+  <section class="cta-section" id="cta-section">
+    <div class="section-inner reveal">
+
+      <p class="section-eyebrow">Get started</p>
+      <h2 class="section-title">Which side are you on?</h2>
+
+      <div class="cta-cards">
+
+        <!-- NGO card -->
+        <a href="submit-need.html" class="cta-card cta-card-terra reveal" data-direction="left">
+          <div class="cta-icon-wrapper">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 10a7.31 7.31 0 0 0 10 10Z"/><path d="m9 15 3-3"/><path d="M17 13a6 6 0 0 0-6-6"/><path d="M21 17a10 10 0 0 0-10-10"/>
+            </svg>
+          </div>
+          <h3>I have a community need</h3>
+          <p>
+            Submit a field report. Tell us what's happening, where, and
+            what kind of help is needed. It takes 2 minutes.
+          </p>
+          <div class="cta-card-action">Report it now →</div>
+        </a>
+
+        <!-- Volunteer card -->
+        <a href="register-volunteer.html" class="cta-card cta-card-green reveal" data-direction="right">
+          <div class="cta-icon-wrapper">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/>
+            </svg>
+          </div>
+          <h3>I want to volunteer</h3>
+          <p>
+            Register your skills and location. Our system will match
+            you to needs in your area automatically.
+          </p>
+          <div class="cta-card-action">Register here →</div>
+        </a>
+
+      </div>
+
+      <div class="cta-secondary">
+        Already a coordinator?
+        <a href="dashboard.html" class="cta-dashboard-link">
+          Open the Dashboard →
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════
+       FOOTER
+  ═════════════════════════════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="nav-brand">
+        <span class="nav-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        </span>
+        <span class="nav-name">ReachOut</span>
+      </div>
+      <div class="footer-copy">
+        Connecting communities since 2026.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Firebase + App Logic -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script src="index.js" defer></script>
+
+</body>
+</html>

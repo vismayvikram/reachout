@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Report a Need — ReachOut</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <!-- Page CSS -->
+  <link rel="stylesheet" href="submit-need.css"/>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- ── LEFT PANEL ──────────────────────────────────── -->
+  <aside class="left-panel">
+    <div class="brand">
+      <div class="logo-container">
+        <img class="brand-logo" src="reachout-logo.png" alt="ReachOut Logo" />
+      </div>
+      <div class="brand-name">ReachOut</div>
+    </div>
+
+    <div class="left-hero">
+      <h1>Every report <span>brings help closer.</span></h1>
+      <p>Field reports submitted here are instantly visible to available volunteers nearby. The more detail you provide, the faster and better the match.</p>
+    </div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        </div>
+        <div>
+          <div class="info-title">Instant Visibility</div>
+          <div class="info-sub">Your report goes live on the dashboard the moment you submit</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
+        </div>
+        <div>
+          <div class="info-title">Smart Matching</div>
+          <div class="info-sub">Our algorithm matches volunteers by skill and proximity automatically</div>
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        </div>
+        <div>
+          <div class="info-title">Live Stats</div>
+          <div class="info-sub"><span id="stat-open">—</span> open needs · <span id="stat-vol">—</span> volunteers on standby</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── RIGHT PANEL ─────────────────────────────────── -->
+  <main class="right-panel">
+    <div class="form-header">
+      <h2>Report a Community Need</h2>
+      <p>Takes 2 minutes. Coordinators and volunteers see this immediately.</p>
+    </div>
+
+    <!-- Step Indicator -->
+    <div class="steps">
+      <div class="step active" id="step-1-ind">
+        <div class="step-bubble">1</div>
+        <div class="step-label">Organisation</div>
+      </div>
+      <div class="step-line" id="line-1"></div>
+      <div class="step" id="step-2-ind">
+        <div class="step-bubble">2</div>
+        <div class="step-label">The Problem</div>
+      </div>
+      <div class="step-line" id="line-2"></div>
+      <div class="step" id="step-3-ind">
+        <div class="step-bubble">3</div>
+        <div class="step-label">Location</div>
+      </div>
+    </div>
+
+    <!-- ── STEP 1: Organisation ────────────────────── -->
+    <div class="form-section active" id="section-1">
+      <div class="section-title">Who is reporting?</div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label for="orgName">Organisation / NGO Name</label>
+          <input type="text" id="orgName" placeholder="e.g. Asha Foundation" />
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="reporterName">Your Name</label>
+          <input type="text" id="reporterName" placeholder="Field worker's name" />
+        </div>
+        <div class="field">
+          <label for="reporterPhone">Contact Number</label>
+          <input type="tel" id="reporterPhone" placeholder="+91 98765 43210" />
+        </div>
+      </div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label for="reporterEmail">Email (optional)</label>
+          <input type="email" id="reporterEmail" placeholder="for follow-up updates" />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="step1-next">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 2: The Problem ─────────────────────── -->
+    <div class="form-section" id="section-2">
+      <div class="section-title">Describe the situation</div>
+
+      <!-- Urgency selector -->
+      <div class="field">
+        <label>Urgency Level</label>
+        <div class="urgency-row">
+          <button class="urgency-btn" data-level="low" id="urg-low">
+            <span class="urg-dot low"></span> Low
+            <div class="urg-sub">Stable, help needed within weeks</div>
+          </button>
+          <button class="urgency-btn" data-level="medium" id="urg-medium">
+            <span class="urg-dot medium"></span> Medium
+            <div class="urg-sub">Help needed within days</div>
+          </button>
+          <button class="urgency-btn active" data-level="high" id="urg-high">
+            <span class="urg-dot high"></span> High
+            <div class="urg-sub">Immediate action required</div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Free-text description -->
+      <div class="field">
+        <label for="description">What is happening?</label>
+        <textarea id="description" rows="5"
+          placeholder="Describe the situation in your own words — what happened, who is affected, what is needed most right now. Be as specific as possible."></textarea>
+        <div class="hint">Don't worry about formatting. Our system will generate a clean summary for volunteers.</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="peopleAffected">People Affected</label>
+          <input type="number" id="peopleAffected" placeholder="e.g. 150" min="1" />
+        </div>
+        <div class="field">
+          <label for="volunteersNeeded">Volunteers Needed</label>
+          <input type="number" id="volunteersNeeded" placeholder="e.g. 8" min="1" />
+        </div>
+      </div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label for="duration">Estimated Duration</label>
+          <select id="duration">
+            <option value="">How long will help be needed?</option>
+            <option value="single-day">Single day</option>
+            <option value="few-days">A few days</option>
+            <option value="weeks">1–2 weeks</option>
+            <option value="ongoing">Ongoing / indefinite</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Skills required -->
+      <div class="field">
+        <label>Skills Required from Volunteers</label>
+        <p class="skills-hint">Select all that apply — this drives the volunteer matching algorithm</p>
+        <div class="chips-wrap" id="skills-container"></div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="step2-back">← Back</button>
+        <button class="btn btn-primary"   id="step2-next">Continue →</button>
+      </div>
+    </div>
+
+    <!-- ── STEP 3: Location ────────────────────────── -->
+    <div class="form-section" id="section-3">
+      <div class="section-title">Where is this happening?</div>
+
+      <div class="map-container">
+        <div id="need-map"></div>
+        <div class="map-hint">
+          <span class="map-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </span> Click the map to pin the exact location
+        </div>
+      </div>
+
+      <div class="coords-display">
+        <div class="coord-box">
+          <div class="coord-label">Latitude</div>
+          <div class="coord-val" id="lat-display">Not set</div>
+        </div>
+        <div class="coord-box">
+          <div class="coord-label">Longitude</div>
+          <div class="coord-val" id="lng-display">Not set</div>
+        </div>
+      </div>
+
+      <div class="field-row single">
+        <div class="field">
+          <label for="locationLabel">Area / Locality</label>
+          <input type="text" id="locationLabel" placeholder="e.g. Dharavi, Mumbai" />
+          <div class="hint">Human-readable label shown on the dashboard map</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-secondary" id="step3-back">← Back</button>
+        <button class="btn btn-submit"    id="submitBtn">Submit Report 🚨</button>
+      </div>
+    </div>
+
+    <!-- ── SUCCESS ─────────────────────────────────── -->
+    <div class="success-screen" id="success-screen">
+      <div class="success-icon">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      </div>
+      <h2>Report is live.</h2>
+      <p>Your need is now visible on the dashboard. Volunteers are being matched to this report right now based on skills and proximity.</p>
+      <div class="success-id">Report ID: <span id="need-id">—</span></div>
+      <div class="success-actions">
+        <button class="btn btn-primary"   id="another-btn">Submit Another</button>
+        <button class="btn btn-secondary" id="home-btn">Back to Home</button>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+  <script src="firebase-config.js"></script>
+<!-- Page Logic -->
+<script src="submit-need.js" defer></script>
+
+</body>
+</html>
